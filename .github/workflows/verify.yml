@@ -5,15 +5,21 @@ permissions:
 jobs:
   terminal:
     runs-on: ubuntu-latest
+    container: ubuntu:24.04
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 10
     steps:
+      - name: Install image shell dependencies
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl git util-linux zsh
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
-      - name: Install Zsh and prepare a disposable image-style home
+      - name: Prepare a disposable image-style home
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y zsh util-linux
           export HOME="$RUNNER_TEMP/shell-home"
           mkdir -p "$HOME"
           echo "HOME=$HOME" >> "$GITHUB_ENV"
@@ -26,6 +32,7 @@ jobs:
           checkout "$HOME/.oh-my-zsh/custom/themes/powerlevel10k" romkatv/powerlevel10k 00919c410b0b831044202028b0d77caa1a3a2f5a
       - name: Verify prompt, input, aliases and image paths
         run: |
+          zsh -fc 'autoload -Uz compaudit && compaudit'
           zsh -n .zshrc
           zsh -n .p10k.zsh
           bash -n .bashrc

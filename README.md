@@ -16,7 +16,7 @@ When installed, fzf provides its own Bash and Zsh bindings. Older images can
 supply the corresponding home-directory integration file. The checkout at
 `~/dotfiles` also provides `dotfiles status` and `dotfiles diff`.
 
-Configure your editor’s **Dotfiles: Repository** setting to this repository URL and keep the
+Configure the Grok Build or VS Code **Dotfiles: Repository** setting to this repository URL and keep the
 default target path of `~/dotfiles`. The Dev Containers dotfiles installer will link `.bashrc`,
 `.zshrc`, and `.p10k.zsh` into the remote user's home directory.
 
@@ -52,7 +52,7 @@ terminal echo and a timeout to bound hangs. Temporary homes, logs, and fixtures
 are removed on exit; installed dotfiles and runtimes are not changed.
 
 
-GitHub Actions runs the four checks in a disposable Linux home with pinned Oh My Zsh
+GitHub Actions runs the four checks in a clean Ubuntu container with pinned Oh My Zsh
 and Powerlevel10k checkouts. The shortcut test exercises both listing backends
 with filenames containing spaces. An existing clean checkout can pick up changes
 with `git -C ~/dotfiles pull --ff-only`. Open a new terminal to load them.
