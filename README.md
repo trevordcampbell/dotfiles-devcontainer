@@ -16,9 +16,23 @@ When installed, fzf provides its own Bash and Zsh bindings. Older images can
 supply the corresponding home-directory integration file. The checkout at
 `~/dotfiles` also provides `dotfiles status` and `dotfiles diff`.
 
-Configure the Grok Build or VS Code **Dotfiles: Repository** setting to this repository URL and keep the
-default target path of `~/dotfiles`. The Dev Containers dotfiles installer will link `.bashrc`,
-`.zshrc`, and `.p10k.zsh` into the remote user's home directory.
+## Connecting an editor
+
+On Macs using [mise-setup](https://github.com/trevordcampbell/mise-setup), the
+[managed editor setting](https://github.com/trevordcampbell/mise-setup/blob/main/dotfiles/devcontainers.json)
+sets `dotfiles.repository` in Grok Build and VS Code. Check its status on the Mac
+with `mise run maintenance:health` or `mise run maintenance:check`. The Mac's
+14-day cache policy only affects its own Mise cache.
+
+For other hosts, set **Dotfiles: Repository** to
+`https://github.com/trevordcampbell/dotfiles-devcontainer` and keep the default
+target `~/dotfiles`. The Dev Containers installer links `.bashrc`, `.zshrc` and
+`.p10k.zsh` in the remote user's home directory during container setup.
+
+An existing checkout keeps its own Git remote. Check it with
+`git -C ~/dotfiles remote get-url origin` before pulling. If it points to
+the archived Mac repository, stop and review any local edits before migrating.
+Changing the host setting alone leaves existing containers and volumes untouched.
 
 The Node version segment remains enabled when a separate Node executable is
 installed. Bun compatibility links are detected by their resolved executable path,
@@ -54,5 +68,5 @@ are removed on exit; installed dotfiles and runtimes are not changed.
 
 GitHub Actions runs the four checks in a clean Ubuntu container with pinned Oh My Zsh
 and Powerlevel10k checkouts. The shortcut test exercises both listing backends
-with filenames containing spaces. An existing clean checkout can pick up changes
+with filenames containing spaces. A clean checkout of this repository can pick up changes
 with `git -C ~/dotfiles pull --ff-only`. Open a new terminal to load them.
