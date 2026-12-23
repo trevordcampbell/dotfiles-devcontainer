@@ -59,6 +59,10 @@ if [[ -s "${scratch}/probes" ]]; then
   cat "${scratch}/probes" >&2
   exit 1
 fi
+if grep -Eq 'Console output during zsh initialization|not loaded|gitstatus failed|plugin .* not found' "${scratch}/terminal"; then
+  echo "Unexpected shell startup warning" >&2
+  exit 1
+fi
 if ! grep -q 'FIRST_INPUT_EXECUTED_27' "${scratch}/terminal"; then
   echo "First queued command was lost or Powerlevel10k did not load" >&2
   cat "${scratch}/terminal" >&2
