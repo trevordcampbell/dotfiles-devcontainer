@@ -70,3 +70,17 @@ GitHub Actions runs the four checks in a clean Ubuntu container with pinned Oh M
 and Powerlevel10k checkouts. The shortcut test exercises both listing backends
 with filenames containing spaces. A clean checkout of this repository can pick up changes
 with `git -C ~/dotfiles pull --ff-only`. Open a new terminal to load them.
+
+## Keeping the checks current
+
+The Ubuntu 24.04 test installs no tools in existing containers. Normal runs
+exercise pinned Oh My Zsh and Powerlevel10k commits in a disposable home.
+The Tuesday check also tests their current upstream branches. To run both
+versions on demand, select **Verify container shells** and enable **upstream**.
+
+Arbitre checks workflow and Dependabot configuration in a separate Linux job.
+Dependabot checks the action pins daily after a one-day cooldown. Following a
+successful pull request run, a separate workflow reads the proposed changes
+as data and checks each replacement against the publisher’s latest stable
+commit. Only verified pin changes merge automatically. The merged revision is
+tested again. Image version changes remain a separate compatibility decision.
